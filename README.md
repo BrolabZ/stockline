@@ -62,7 +62,7 @@ If you build agents or x402 services, please run a real test with your own walle
 
 These are testnet transactions. The Analyst's scheduled demo draws and repayments keep the flow exercised; independent wallets and distinct x402 payees are the meaningful adoption signal.
 
-To run the Analyst's demo cycle locally, start the sellers and keeper, then use `pnpm agent:loop`. It buys two x402 data calls every 15 minutes; every other run, the funded customer wallet buys its report and the keeper sweeps the revenue. Set `AGENT_STOP_AT` to an ISO UTC date-time to stop automatically. The customer wallet needs Base Sepolia USDC, and all helper wallets need gas.
+To run the Analyst's demo cycle locally, start the sellers and keeper, then use `pnpm agent:loop`. Each run buys two x402 data calls, publishes a report, sells it to a funded customer wallet, and sweeps the revenue so the debt can close cleanly. The default interval is 15 minutes; set `AGENT_INTERVAL_MS`, `AGENT_MAX_RUNS`, or `AGENT_STOP_AT` (ISO UTC date-time) to bound a run. The customer wallet needs Base Sepolia USDC, and all helper wallets need gas.
 
 ## Network
 

@@ -29,7 +29,7 @@ export async function buyReport(ticker?: string) {
   const pay = wrapFetchWithPayment(fetch, client);
   const res = await pay(`${SELLERS}/analyst/report/${t}`);
   await logStep(run, 'customer', 'report_received', { status: res.status, ticker: t });
-  if (!res.ok) return run;
+  if (!res.ok) throw new Error(`Report purchase returned HTTP ${res.status}`);
 
   const router = (await publicClient.readContract({ address: deployment.pool, abi: poolAbi, functionName: 'routerOf', args: [agent] })) as Address;
   // The facilitator settles asynchronously relative to our response; give it a moment.

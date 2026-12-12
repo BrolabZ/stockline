@@ -13,7 +13,7 @@ export function StatsPage() {
         <h2>Traction</h2>
         <div className="stats" style={{ marginTop: 14 }}>
           <div><div className="v">{st?.accounts ?? '–'}</div><div className="k">Credit accounts</div></div>
-          <div><div className="v">{st?.draws ?? '–'}</div><div className="k">x402 draws</div></div>
+          <div><div className="v">{st?.draws ?? '–'}</div><div className="k">Credit draws</div></div>
           <div><div className="v">{st ? `$${st.drawnUsd.toFixed(2)}` : '–'}</div><div className="k">USDC drawn</div></div>
           <div><div className="v">{st ? `$${st.repaidUsd.toFixed(2)}` : '–'}</div><div className="k">USDC repaid</div></div>
           <div><div className="v">{st?.distinctPayees ?? '–'}</div><div className="k">Distinct payees</div></div>

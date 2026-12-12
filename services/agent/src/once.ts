@@ -41,6 +41,7 @@ export async function runOnce(tickerArg?: string) {
     return body as Record<string, any>;
   };
 
+  let published = false;
   try {
     const filing = await buy(`/filingdesk/${ticker}`);
     const gap = await buy(`/gapwatch/${ticker}`);
@@ -55,13 +56,14 @@ export async function runOnce(tickerArg?: string) {
     await mkdir(`${dataDir}reports`, { recursive: true });
     await writeFile(`${dataDir}reports/${ticker}.json`, JSON.stringify(report, null, 2));
     await logStep(run, 'analyst', 'report_published', { ticker, endpoint: `${SELLERS}/analyst/report/${ticker}`, price: '$0.05' });
+    published = true;
   } catch (e) {
     await logStep(run, 'analyst', 'error', { message: (e as Error).message.slice(0, 300) });
   }
 
   const after = await readAccount(publicClient, deployment, account.address);
   await logStep(run, 'analyst', 'end', { debt: usd(after.debt, 4), borrowPower: usd(after.borrowPower), spent: usd(credit.spent(), 4) });
-  return run;
+  return published ? run : undefined;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
