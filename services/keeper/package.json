@@ -1,0 +1,8 @@
+{
+  "name": "@stockline/keeper",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "start": "tsx src/index.ts", "build": "tsc -p tsconfig.json --noEmit" },
+  "dependencies": { "@stockline/sdk": "workspace:*", "viem": "2.58.13", "dotenv": "^16.4.7" },
+  "devDependencies": { "tsx": "^4.19.2", "typescript": "^5.6.3", "@types/node": "^22.10.0" }
+}

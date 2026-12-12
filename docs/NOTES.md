@@ -1,0 +1,31 @@
+# Build notes (status as of 2026-12-12 ~02:00 UTC)
+
+## Verified (actually run)
+- `forge test`: 29/29 pass (MarketClock 5, StocklinePool 23, Fork 1). The fork test reads the real Base mainnet GOOGLc and TSLAc NAV feeds through the pool.
+- `StocklinePool` runtime size is 24,523 bytes, 53 under the EIP-170 limit. Views were moved to `StocklineLens` to fit. Adding code to the pool will break deployment: put new views in the Lens.
+- SDK risk mirror: 4/4 vitest tests match the Solidity vectors (sessions, DST, holidays, gap buffer 1318/578 bps, LTV per session).
+- Typecheck is clean for sdk, mcp, sellers, agent, keeper and web. `vite build` is OK.
+- Full rehearsal on an anvil fork of Base Sepolia:
+  - Deploy script and seed both ran. Analyst borrow power was $457.83 on 2 GOOGLc + 3 NVDAc.
+  - `PayeeNotAllowed(0x…dEaD)` and `PerDrawCapExceeded(5000000, 2000000)` decode correctly.
+  - The weekend override works. The API serves /market, /mainnet-feeds and /stats.
+  - Sellers return a proper x402 v2 `PAYMENT-REQUIRED` (exact, eip155:84532, USDC …F7e, 20000, extra name "USDC" version "2").
+  - The Analyst run drew exactly $0.02 on the 402. The public facilitator then rejected the payment with `invalid_exact_evm_insufficient_balance`. This is expected on a fork, because the facilitator checks the real chain. The paid leg still needs to be verified on real Sepolia.
+
+## Findings
+- **The Base Sepolia USDC address on the Base x402 docs page is wrong.** It shows `…F7c`, which has no code. The real address is `0x036CbD53842c5426634e7929541eC2318f3dCF7e`. The ecosystem-bridges docs page and `@x402/evm` default assets both use `…F7e`.
+- Anvil cannot execute B20 precompiles. The Coinbase registry calls the token, so on a fork `getOracleParams` fails and the pool fails closed (paused=true). Both reads are gas-capped (registry 200k, lens uiMultiplier 50k) so a failing precompile cannot burn the whole transaction.
+- x402 route patterns with `*` work for `GET /filingdesk/*`.
+
+## Live on Base Sepolia (2026-12-12, deploy block 70592158)
+- Pool `0x69948e56E5C9Eaa8490bc8e6c781997d868C3716`, Lens `0x14c1Ff92a6A32B1d93e1993795A7517c7f3AcD68`, full list in `deployments/base-sepolia.json`.
+- Seed: $17 supplied; Analyst account opened with 2 GOOGLc + 3 NVDAc. Borrow power was $383.25, against $457.83 at reopen. The market was CLOSED (Fri evening ET), so the gap buffer applied live.
+- **Paid leg verified on the real chain.** The Analyst drew $0.02 (tx 0xbf66b563…) and then $0.01 (tx 0xdbf3b124…) just in time. Both x402 payments settled through the public facilitator and returned 200.
+- **Revenue leg verified.** The customer paid $0.05 for the NVDAc report to the RevenueRouter. Sweep tx 0xa0335861… brought the debt to $0. Tier 0→1, cleanCycles 1.
+- Refusal demos on the real chain: `PayeeNotAllowed(0x…dEaD)` and `PerDrawCapExceeded(5000000, 2000000)`.
+- Fixes found live:
+  - The customer now buys the most recent report. Before, it asked for the first asset and got a 404. x402 did not settle the 404, so no USDC was lost.
+  - The web indexer chunk is now `LOG_CHUNK` (default 199) because public sepolia.base.org caps eth_getLogs at 200 blocks.
+
+## Open
+- Hosting: Cloudflare quick tunnels from the user's Mac. App https://proud-hip-delayed-algorithms.trycloudflare.com (:8787), sellers https://adds-sierra-try-donald.trycloudflare.com (:4021). The URLs change if cloudflared restarts: update PUBLIC_SELLERS_URL in .env, SUBMISSION.md and THREAD.md. Logs are in .data/logs/.

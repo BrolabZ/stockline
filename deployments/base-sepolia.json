@@ -1,0 +1,40 @@
+{
+  "admin": "0xb0124de7A3B32DF711D4a377d0723f4A5E91cE97",
+  "assets": {
+    "GOOGLc": {
+      "assetId": 0,
+      "dailyVolBps": 200,
+      "feed": "0xBBe6E3Adc710Bb03790e5772D4E62cf577E284cD",
+      "mainnetFeed": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+      "mainnetToken": "0xb2000000000000000000002D0BA3164cc74f58B7",
+      "symbol": "GOOGLc",
+      "token": "0xcD52017035f068011f6c2cBBdA3b89d13E8FEC45"
+    },
+    "NVDAc": {
+      "assetId": 1,
+      "dailyVolBps": 320,
+      "feed": "0x0A8ea89431D2ce89E7FeC9F0B46521E07Fc6883A",
+      "mainnetFeed": "0x04689a41629776563E6822F76f2e57D148d28513",
+      "mainnetToken": "0xb20000000000000000000078ee7ce2fE4908108C",
+      "symbol": "NVDAc",
+      "token": "0x9c9212f67176b8bcD43C2cFb14a66BC2651eaE4C"
+    },
+    "TSLAc": {
+      "assetId": 2,
+      "dailyVolBps": 400,
+      "feed": "0x75EF51bb9E3CF1eB421969374CE00D7088a04566",
+      "mainnetFeed": "0xFaf869185383a24F8cb00e27BdA6b63B9905DCb4",
+      "mainnetToken": "0xb2000000000000000000001e800a7f5189430cD0",
+      "symbol": "TSLAc",
+      "token": "0x7b0981877Ff407916222f1fF695224a472783413"
+    }
+  },
+  "chainId": 84532,
+  "deployBlock": 70592158,
+  "lens": "0x14c1Ff92a6A32B1d93e1993795A7517c7f3AcD68",
+  "network": "base-sepolia",
+  "pool": "0x69948e56E5C9Eaa8490bc8e6c781997d868C3716",
+  "registry": "0xde982728A2f0b8C247169a442f43CCd12Fe9633C",
+  "routerImplementation": "0x7E961Bcc0ac955a7Cf6689Ef90CA1fc34dD51be1",
+  "usdc": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+}

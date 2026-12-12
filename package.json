@@ -1,0 +1,19 @@
+{
+  "name": "stockline",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter ./apps/web --filter ./services/sellers dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test && cd contracts && forge test",
+    "gen:abi": "pnpm --filter @stockline/sdk gen:abi",
+    "deploy:sepolia": "cd contracts && forge script script/DeploySepolia.s.sol --rpc-url base_sepolia --broadcast --slow",
+    "agent:once": "pnpm --filter @stockline/agent once",
+    "agent:loop": "pnpm --filter @stockline/agent loop",
+    "agent:buy-report": "pnpm --filter @stockline/agent buy-report",
+    "keeper": "pnpm --filter @stockline/keeper start",
+    "seed": "pnpm --filter @stockline/agent seed"
+  }
+}
