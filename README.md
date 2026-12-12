@@ -7,6 +7,7 @@ Built for Base **Stocks Maxxing Season**, track **Agentic Stock Finance** ("Stoc
 - **Live app (Base Sepolia):** https://proud-hip-delayed-algorithms.trycloudflare.com
 - **Pool:** [`0x69948e56E5C9Eaa8490bc8e6c781997d868C3716`](https://sepolia.basescan.org/address/0x69948e56E5C9Eaa8490bc8e6c781997d868C3716)
 - **Submission notes:** [docs/SUBMISSION.md](docs/SUBMISSION.md)
+- **Live onchain activity:** [Traction dashboard](https://proud-hip-delayed-algorithms.trycloudflare.com/#/stats)
 
 ![Stockline: an agent pays an x402 call by drawing against its stock](docs/thread/4_x402_draw.png)
 
@@ -49,6 +50,19 @@ pnpm keeper &
 pnpm agent:once                 # one credit-funded run; pnpm agent:buy-report for the revenue leg
 pnpm --filter @stockline/web dev   # http://localhost:5173
 ```
+
+## Try it on Base Sepolia
+
+If you build agents or x402 services, please run a real test with your own wallet and agent key:
+
+1. Open the [agent accounts page](https://proud-hip-delayed-algorithms.trycloudflare.com/#/accounts) and connect an owner wallet on Base Sepolia. Get a little Base Sepolia ETH for gas from the [Coinbase testnet faucet](https://www.coinbase.com/developer-platform/products/faucet). Claim free mock GOOGLc, NVDAc or TSLAc from the buttons on the accounts page (2 shares per asset per address per day).
+2. Open a credit account for your agent's EOA, then open that account and deposit some of the mock stock as collateral. The default mandate allows up to $2 per draw and $10 per day; the owner can restrict payees and revoke the agent at any time.
+3. Follow the [SDK or MCP integration example](https://proud-hip-delayed-algorithms.trycloudflare.com/#/integrate). Try a paid call to [FilingDesk](https://adds-sierra-try-donald.trycloudflare.com/filingdesk/NVDAc) ($0.02) or [GapWatch](https://adds-sierra-try-donald.trycloudflare.com/gapwatch/TSLAc) ($0.01). The agent needs Base Sepolia ETH for the draw transaction. The SDK borrows the USDC shortfall when the endpoint returns 402, then pays the seller.
+4. Check your draw on the [traction dashboard](https://proud-hip-delayed-algorithms.trycloudflare.com/#/stats) and your account's onchain history. If you sell an x402 service, use your own endpoint as a payee and [share the transaction or report an integration issue](https://github.com/BrolabZ/stockline/issues/new). Never share private keys.
+
+These are testnet transactions. The Analyst's scheduled demo draws and repayments keep the flow exercised; independent wallets and distinct x402 payees are the meaningful adoption signal.
+
+To run the Analyst's demo cycle locally, start the sellers and keeper, then use `pnpm agent:loop`. It buys two x402 data calls every 15 minutes; every other run, the funded customer wallet buys its report and the keeper sweeps the revenue. Set `AGENT_STOP_AT` to an ISO UTC date-time to stop automatically. The customer wallet needs Base Sepolia USDC, and all helper wallets need gas.
 
 ## Network
 

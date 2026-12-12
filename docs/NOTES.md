@@ -29,3 +29,10 @@
 
 ## Open
 - Hosting: Cloudflare quick tunnels from the user's Mac. App https://proud-hip-delayed-algorithms.trycloudflare.com (:8787), sellers https://adds-sierra-try-donald.trycloudflare.com (:4021). The URLs change if cloudflared restarts: update PUBLIC_SELLERS_URL in .env, SUBMISSION.md and THREAD.md. Logs are in .data/logs/.
+
+## Traction run (2026-12-12 ~07:16 UTC)
+- README now has a Base Sepolia onboarding path for independent agent/x402 builders, including the official ETH faucet, mock stock faucet, credit account, collateral, SDK/MCP integration, and onchain dashboard.
+- Started `pnpm agent:loop` with `AGENT_STOP_AT=2026-12-12T23:59:00Z`; PID is in `.data/agent-loop.pid`, output in `.data/logs/agent-loop.log`. It runs every 15 minutes while the machine and local sellers remain online. The customer test wallet was topped up with $1 Base Sepolia USDC (tx `0x50dc1ffe4522f5a5643bd0ba8282a398ea1c58331cb2f29147483eb09d76638a`).
+- First live tick verified: two $0.02/$0.01 draws (tx `0x88273ae02a1e6f5c403346647b3fbb9ca0f4b5c239232ddee2592b8338e5436b` and `0xa4825e58c2c1d19bdd75c2dc2748126d999192e57ca64eb7ea6cd37a40766fb2`), both x402 responses 200, $0.05 customer purchase, sweep tx `0x03093da61623ca7df219c4b30674edb32d5b164b523f57988f66d94017f0b4fe`; Analyst debt returned to $0 and tier reached 2.
+- After that tick `/api/stats` reported 2 accounts, 7 draws, $12.46 drawn, 4 clean cycles and 1 distinct payee. These totals include owner-operated demo/stress wallets; no independent builder activity is claimed yet.
+- `pnpm -r build`, `pnpm -r test` (4 SDK tests), and `forge test` (29 tests) passed. The installed Node is 20.15.1, below the package's declared `>=22` engine, though these commands and the live tick completed.
