@@ -60,7 +60,7 @@ If you build agents or x402 services, please run a real test with your own walle
 3. Follow the [SDK or MCP integration example](https://proud-hip-delayed-algorithms.trycloudflare.com/#/integrate). Try a paid call to [FilingDesk](https://adds-sierra-try-donald.trycloudflare.com/filingdesk/NVDAc) ($0.02) or [GapWatch](https://adds-sierra-try-donald.trycloudflare.com/gapwatch/TSLAc) ($0.01). The agent needs Base Sepolia ETH for the draw transaction. The SDK borrows the USDC shortfall when the endpoint returns 402, then pays the seller.
 4. Check your draw on the [traction dashboard](https://proud-hip-delayed-algorithms.trycloudflare.com/#/stats) and your account's onchain history. If you sell an x402 service, use your own endpoint as a payee and [share the transaction or report an integration issue](https://github.com/BrolabZ/stockline/issues/new). Never share private keys.
 
-These are testnet transactions. The Analyst's scheduled demo draws and repayments keep the flow exercised; independent wallets and distinct x402 payees are the meaningful adoption signal.
+These are testnet transactions. The Analyst's scheduled demo and project-operated QA wallets keep the flow exercised. Wallets operated by independent builders and distinct x402 payees are the meaningful adoption signal.
 
 To run the Analyst's demo cycle locally, start the sellers and keeper, then use `pnpm agent:loop`. Each run buys two x402 data calls, publishes a report, sells it to a funded customer wallet, and sweeps the revenue so the debt can close cleanly. The default interval is 15 minutes; set `AGENT_INTERVAL_MS`, `AGENT_MAX_RUNS`, or `AGENT_STOP_AT` (ISO UTC date-time) to bound a run. The customer wallet needs Base Sepolia USDC, and all helper wallets need gas.
 

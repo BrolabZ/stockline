@@ -11,6 +11,7 @@ export function StatsPage() {
       <section>
         <div className="kicker">Every number here is read from Base Sepolia events</div>
         <h2>Traction</h2>
+        <p className="note">These onchain counts include project-operated demo and QA wallets.</p>
         <div className="stats" style={{ marginTop: 14 }}>
           <div><div className="v">{st?.accounts ?? '–'}</div><div className="k">Credit accounts</div></div>
           <div><div className="v">{st?.draws ?? '–'}</div><div className="k">Credit draws</div></div>

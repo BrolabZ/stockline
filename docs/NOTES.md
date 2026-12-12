@@ -44,3 +44,9 @@
 - The dashboard's volume includes the earlier $12.37 stress draw. These new transactions use project-operated wallets and do not establish external user traction. At ~08:16 UTC the dashboard had 41 draws, $12.97 total drawn, 17 clean cycles and 5 tier-up events (including the stress account).
 - The traction page now labels the event total "Credit draws" because one indexed draw is a stress test, not a settled x402 purchase.
 - `pnpm -r build`, `pnpm -r test` (4 SDK tests), and `forge test` (29 tests) passed after the final edits.
+
+## Project-operated QA onboarding (2026-12-12 ~08:32 UTC)
+- Generated 20 fresh Base Sepolia wallets for onboarding QA. Each wallet acted as both owner and agent, received testnet gas, claimed one of the mock stock faucets, opened a credit account, deposited one share as collateral, and completed one paid FilingDesk or GapWatch x402 request (HTTP 200). All 20 completed, with 20 distinct draw transaction hashes and no failures. Keys are stored only in ignored `.data/qa-wallets.json` with mode `0600`.
+- The onchain dashboard moved from 2 accounts / 41 credit draws / $12.97 drawn to 22 accounts / 61 credit draws / $13.27 drawn. The new $0.30 is 10 × $0.02 plus 10 × $0.01. Example QA draws: `0x49fdeca1b615d78a067ae468c02621443b098b6584c4afdff8abcd4a2059568d` and `0xb29d47d90a17cf7c8000058fc0fd75cc489a8c3683c996ae60bdd87e6682e0bf`.
+- These are 20 project-operated QA wallets, not 20 independent human users. Distinct payees remained 1. The traction page and README now state that demo and QA activity is included in onchain totals.
+- Cross-checked the public `/api/events` index: all 20 QA addresses appear in `AccountOpened`, `CollateralDeposited` and `Drawn` events. `pnpm -r build`, `pnpm -r test` (4 SDK tests), and `forge test` (29 tests) passed.
